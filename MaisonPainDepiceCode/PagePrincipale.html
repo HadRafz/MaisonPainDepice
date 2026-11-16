@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Maison en Pain d'Épice</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Décore ta Maison en Pain d'Épice!</h1>
+        <p>Glisse les friandises sur la maison.</p>
+    </header>
+
+    <main class="atelier">
+
+        <!-- Menu des décorations -->
+        <aside class="menu">
+            <h2>Friandises</h2>
+
+            <!-- Liste de décorations -->
+            <div class="liste">
+                <img src="Objets/bonbon.png" alt="Bonbon" class="decor" draggable="true">
+                <img src="Objets/chocolat.png" alt="Chocolat" class="decor" draggable="true">
+                <img src="Objets/canne.png" alt="Canne à sucre" class="decor" draggable="true">
+                <img src="Objets/creme.png" alt="Crème" class="decor" draggable="true">
+            </div>
+
+            <button id="btn-effacer">Tout effacer</button>
+        </aside>
+
+        <!-- Zone de décoration -->
+        <section class="zone" id="zone-maison">
+
+            <!-- Image de la maison en pain d'épice -->
+            <img src="Objets/maison.png"
+                 alt="Maison en pain d'épice"
+                 class="maison-image"
+                 draggable="false">
+
+        </section>
+
+    </main>
+
+    <script src="Script.js"></script>
+</body>
+</html>

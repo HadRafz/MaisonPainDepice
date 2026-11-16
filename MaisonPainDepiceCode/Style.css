@@ -1,0 +1,208 @@
+
+* {
+    /*boite*/
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/*Style de la page*/
+body {
+    background-color: #0d3b29;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* En-tete */
+header {
+    text-align: center;
+    padding: 20px;
+}
+
+header p {
+    color: #d4e6dc;
+    margin-top: 5px;
+    font-size: 0.95rem;
+}
+
+/*Conteneur pour le menu et la maison*/
+.atelier {
+    display: flex;
+    gap: 30px;
+    max-width: 1100px;
+    width: 95%;
+    margin-bottom: 30px;
+}
+
+/*Menu de choix de decorations*/
+.menu {
+    background-color: #2b4c3f;
+    padding: 20px;
+    border-radius: 15px;
+    width: 240px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 3px solid #bc3526;
+}
+
+.menu h2 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+/*Organisateur de bonbons en colonnes*/
+.liste {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/*Style des images*/
+.decor {
+    width: 75px;
+    height: 75px;
+    max-width: 100%;
+    object-fit: contain;
+
+    background: transparent;
+    border: none;
+    padding: 5px;
+
+    display: block;
+    margin: auto;
+
+    cursor: grab;
+    transition: transform 0.2s;
+}
+
+/* Quand on passe la souris sur un élément du menu, il grossit*/
+.decor:hover {
+    transform: scale(1.1);
+}
+
+/* Bouton pour effacer les décorations */
+#btn-effacer {
+    margin-top: auto;
+    padding: 10px 20px;
+    background-color: #bc2c2c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+}
+
+/* Bouton effacer devient plus clair au survol */
+#btn-effacer:hover {
+    background-color: #bc2c2c;
+}
+
+/* Zone de décorations*/
+.zone {
+    flex: 1;
+    min-width: 0;
+    height: 550px;
+
+    background: linear-gradient(
+        to bottom,
+        #87ceeb 0%,
+        #e0f7fa 80%,
+        #ffffff 80%
+    );
+
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    /*La maison est en bas de la zone*/
+    padding-bottom: 30px;
+    border: 4px solid #fff;
+    isolation: isolate;
+}
+
+/* Image de la maison en pain d'épice */
+.maison-image {
+    width: 430px;
+    max-width: 90%;
+    max-height: 95%;
+    height: auto;
+
+    object-fit: contain;
+
+    /* La maison reste derrière les bonbons */
+    position: relative;
+    z-index: 1;
+
+    /* Empêche de déplacer la maison */
+    pointer-events: none;
+    user-select: none;
+
+    background: transparent;
+
+    /* Ombre */
+    filter: drop-shadow(5px 10px 6px rgba(0,0,0,0.20));
+}
+
+/*Les décorations sur la Maison*/
+.decor-pose {
+    position: absolute;
+
+    width: 55px;
+    height: 55px;
+
+    object-fit: contain;
+
+    /* Les décorations sont devant la maison */
+    z-index: 100;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    outline: none;
+
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.decor-pose:active {
+    cursor: grabbing;
+}
+
+/* Adaptation pour les petits écrans */
+@media (max-width: 750px) {
+    .atelier {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+    }
+
+    .liste {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .zone {
+        flex: none;
+        height: 450px;
+    }
+
+    .maison-image {
+        width: 350px;
+    }
+}
