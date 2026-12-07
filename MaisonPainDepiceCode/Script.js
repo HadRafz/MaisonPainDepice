@@ -1,22 +1,35 @@
 
-/*éléments */
+/* éléments */
 const bonbons = document.querySelectorAll(".decor");
 const zone = document.getElementById("zone-maison");
 const bouton = document.getElementById("btn-effacer");
 
 /* Enregistrer l'image du bonbon choisi */
 let imageChoisie = "";
+let bonbonDeplace = null;
 
-/* Quand on commence à glisser un bonbon */
+/* Quand on prend un bonbon */
 bonbons.forEach(function(bonbon) {
 
-    bonbon.addEventListener("dragstart", function() {
+    bonbon.addEventListener("dragstart", function(event) {
         imageChoisie = bonbon.src;
+        bonbonDeplace = null;
+        event.dataTransfer.setData("text/plain", bonbon.src);
     });
 
 });
 
-/* Permet de déposer les bonbons sur la maison */
+/* Permet de déplacer un bonbon déjà placé */
+zone.addEventListener("dragstart", function(event) {
+
+    if (event.target.classList.contains("decor-pose")) {
+        bonbonDeplace = event.target;
+        event.dataTransfer.setData("text/plain", bonbonDeplace.src);
+    }
+
+});
+
+
 zone.addEventListener("dragover", function(event) {
     event.preventDefault();
 });
@@ -26,24 +39,40 @@ zone.addEventListener("drop", function(event) {
 
     event.preventDefault();
 
-    /* Créer une nouvelle image */
-    let image = document.createElement("img");
+    let image;
 
-    image.src = imageChoisie;
-    image.className = "decor-pose";
+    /* Si le bonbon existe déjà, on le déplace */
+    if (bonbonDeplace !== null) {
+        image = bonbonDeplace;
+    }
 
-    /* Trouver la position du bonbon */
+    /* Sinon on crée un nouveau bonbon */
+    else {
+        image = document.createElement("img");
+        image.src = imageChoisie;
+        image.className = "decor-pose";
+        if (imageChoisie.includes("sapin") ||
+    imageChoisie.includes("canne") ||
+    imageChoisie.includes("couronne")) {
+    image.classList.add("grand");
+}
+        image.draggable = true;
+
+        zone.appendChild(image);
+    }
+
+    /* Trouver la position */
     let position = zone.getBoundingClientRect();
 
     let x = event.clientX - position.left - zone.clientLeft - 27;
     let y = event.clientY - position.top - zone.clientTop - 27;
 
-    /* Placer le bonbon à l'endroit choisi */
+    /* Placer l'image */
     image.style.left = x + "px";
     image.style.top = y + "px";
 
-    /* Ajouter le bonbon dans la zone */
-    zone.appendChild(image);
+    /* Réinitialiser */
+    bonbonDeplace = null;
 
 });
 

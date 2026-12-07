@@ -182,6 +182,10 @@ header p {
 .decor-pose:active {
     cursor: grabbing;
 }
+   .decor-pose.grand {
+    width: 80px;
+    height: 80px;
+}
 
 /* Adaptation pour les petits écrans */
 @media (max-width: 750px) {
@@ -205,4 +209,5 @@ header p {
     .maison-image {
         width: 350px;
     }
+ 
 }
