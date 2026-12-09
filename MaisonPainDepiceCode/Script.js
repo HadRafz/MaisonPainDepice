@@ -1,4 +1,3 @@
-
 /* éléments */
 const bonbons = document.querySelectorAll(".decor");
 const zone = document.getElementById("zone-maison");
@@ -86,3 +85,41 @@ bouton.addEventListener("click", function() {
     });
 
 });
+
+const btnMeteo = document.getElementById("btn-meteo");
+
+btnMeteo.addEventListener("click", function() {
+    zone.classList.toggle("nuit");
+
+    if (zone.classList.contains("nuit")) {
+        btnMeteo.textContent = "Mode Jour ";
+    } else {
+        btnMeteo.textContent = "Mode Nuit ";
+    }
+});
+
+const conteneurNeige = document.getElementById("neige");
+
+function creerNeige() {
+    const nombreFlocons = 40;
+
+    for (let i = 0; i < nombreFlocons; i++) {
+        const flocon = document.createElement("div");
+        flocon.classList.add("flocon");
+
+        const taille = Math.random() * 5 + 3;
+        flocon.style.width = taille + "px";
+        flocon.style.height = taille + "px";
+
+        flocon.style.left = Math.random() * 100 + "%";
+
+        const duree = Math.random() * 6 + 4;
+        flocon.style.animationDuration = duree + "s";
+
+        flocon.style.animationDelay = "-" + (Math.random() * 10) + "s";
+
+        conteneurNeige.appendChild(flocon);
+    }
+}
+
+creerNeige();
